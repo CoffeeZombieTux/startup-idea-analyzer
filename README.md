@@ -40,6 +40,12 @@ claude                                       # и напишите: «Хочу �
 Эксперименты (`experiments`): дешёвые проверки рискованных допущений с критерием успеха
 заранее. Принесите результат — оценка и решения обновятся.
 
+**Кончились лимиты или оборвалась сессия?** Просто запустите `claude` снова
+(или `claude --continue`, чтобы вернуть и разговор). Оркестратор первым делом
+запускает `scripts/resume.sh`, читает `project/state.md` и продолжает с того шага,
+где остановился: недописанный шаг агента доделывается, неотвеченный вопрос задаётся
+заново. Каждый шаг — отдельный коммит, поэтому обрыв теряет не больше одного шага.
+
 Спросить «почему мы так решили?» можно в любой момент: агент `historian` пройдёт
 цепочку решение → факты → источники.
 
@@ -106,6 +112,7 @@ Claude привести `project/` к новым схемам. Не исполь
 | `scripts/estimate.py` | оценка стоимости этапа |
 | `scripts/compare.sh` | таблица вердиктов нескольких идей: `scripts/compare.sh ~/ideas/A ~/ideas/B` |
 | `scripts/update-engine.sh` | обновить движок, не трогая `project/` |
+| `scripts/resume.sh` | где остановились и что делать дальше (оркестратор запускает сам) |
 
 ## Правила данных (коротко)
 
@@ -124,11 +131,12 @@ Claude привести `project/` к новым схемам. Не исполь
 ```
 CLAUDE.md               правила оркестратора
 .claude/agents/         определения агентов
-schemas/                форматы idea, triage, plan, grill, arena, verdict, source, finding,
+schemas/                форматы state, idea, triage, plan, grill, arena, verdict, source, finding,
                         summary, decision, request, experiment
 scripts/                см. таблицу выше
 config/costs.json       цены моделей и профили токенов для estimate.py
 project/                данные идеи (в шаблоне — пример «БАДы по подписке в Чехии»)
+  state.md              где остановились: этап, шаг, следующее действие
   idea.md · triage.md · plan.md · arena.md · verdict.md
   decisions/            ADR: index.md + D-NNN-*.md
   requests/             межслойные запросы
