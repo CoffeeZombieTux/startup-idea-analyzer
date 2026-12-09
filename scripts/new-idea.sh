@@ -6,7 +6,7 @@ read -r -p "Удалить пример в project/ и начать новую �
 [ "$ok" = "y" ] || exit 0
 rm -rf "$ROOT/project"
 mkdir -p "$ROOT"/project/{decisions,requests}
-for l in market competitors legal red-team; do
+for l in market competitors legal finance founder investor red-team; do
   mkdir -p "$ROOT/project/layers/$l"/{sources,findings}
   touch "$ROOT/project/layers/$l"/{sources,findings}/.gitkeep
   printf -- "---\nlayer: %s\nupdated_at: null\nconfidence: insufficient\nbased_on: []\nopen_questions: 0\n---\n\nЕщё не исследовано.\n" "$l" > "$ROOT/project/layers/$l/summary.md"
