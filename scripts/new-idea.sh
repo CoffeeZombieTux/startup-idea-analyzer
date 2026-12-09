@@ -45,4 +45,5 @@ open_questions: []
 
 ## Почему мы (навыки, опыт, доступ)
 IDEA
+git -C "$ROOT" rev-parse HEAD > "$ROOT/.engine-version" 2>/dev/null || true
 echo "Готово. Запустите claude: он задаст уточняющие вопросы и заполнит project/idea.md."
