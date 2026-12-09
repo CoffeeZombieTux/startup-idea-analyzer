@@ -6,9 +6,11 @@
 ---
 id: D-001
 title: "..."
+topic: legal_form           # опционально; тема из повестки grill-me (schemas/grill.md)
 status: accepted            # proposed | accepted | superseded | needs_review
 date: 2026-12-09
 because: [F-LEGAL-001, F-MARKET-003]    # обязательно, хотя бы один факт
+author_reasoning: "..."     # опционально; почему выбрал автор, его словами
 rejected_alternatives:
   - option: "..."
     why_not: "..."

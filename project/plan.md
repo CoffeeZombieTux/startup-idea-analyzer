@@ -1,6 +1,7 @@
 ---
 created_at: 2026-12-09
 current_round: 1
+stage: research
 status: running
 order: [legal, customer, competitors, graveyard, market, distribution, finance, founder, red-team, experiments]
 ---
