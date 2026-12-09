@@ -16,6 +16,15 @@ for f in "$ROOT"/project/layers/*/findings/F-*.md; do
   [ -e "$f" ] || continue
   check_required "$f" id layer claim sources checked_at confidence
   [ "$(field "$f" id)" = "$(basename "$f" .md)" ] || err "${f#$ROOT/}: id не совпадает с именем файла"
+  if [ "$(field "$f" estimate)" = "true" ] && { [ -z "$(field "$f" calc)" ] || [ "$(field "$f" calc)" = "null" ]; }; then
+    err "${f#$ROOT/}: estimate: true требует calc"
+  fi
+  if grep -q "^stats_status:" "$f"; then
+    case "$(field "$f" stats_status)" in verified|disputed|unsupported|null) ;; *) err "${f#$ROOT/}: неверный stats_status";; esac
+    if [ "$(field "$f" stats_status)" = "verified" ] && grep -q "^sources:.*model_knowledge" "$f"; then
+      err "${f#$ROOT/}: model_knowledge не может быть verified"
+    fi
+  fi
   if grep -q "^sources:.*model_knowledge" "$f" && [ "$(field "$f" confidence)" != "low" ]; then
     err "${f#$ROOT/}: model_knowledge требует confidence: low"
   fi
@@ -56,7 +65,7 @@ done
 if [ -f "$ROOT/project/verdict.md" ]; then
   v="$ROOT/project/verdict.md"
   [ "$(field "$v" schema)" = "verdict/v1" ] || err "project/verdict.md: schema должна быть verdict/v1"
-  check_required "$v" idea date rounds_completed verdict conditions dimensions key_numbers decisions top_risks kill_criteria next_experiments arena_result
+  check_required "$v" idea date rounds_completed verdict conditions dimensions key_numbers numbers_basis decisions top_risks kill_criteria next_experiments arena_result
   case "$(field "$v" verdict | sed 's/[[:space:]]*#.*//')" in go|go_with_conditions|pivot|stop) ;; *) err "project/verdict.md: неверный verdict";; esac
   for d in problem market competition distribution monetization founder_fit risks; do
     grep -qE "^[[:space:]]+$d:[[:space:]]*\{score:" "$v" || err "project/verdict.md: нет измерения $d"

@@ -26,6 +26,10 @@ scripts/new-idea.sh                        # очистить пример и н
 финансирование, цена, канал… — и записываем почему), арена (агенты защищают и
 критикуют идею, оркестратор судит), финальный раунд 3 и вердикт в стандартном формате.
 
+Цифры: каждое число в фактах проверяет агент `stats` по первоисточникам, а расчёты
+(TAM/SAM/SOM, unit-экономика, безубыточность) делает `scripts/calc.py`, а не модель.
+В вердикт попадают только проверенные числа.
+
 Сравнить вердикты нескольких идей: `scripts/compare.sh ~/ideas/ProjectA ~/ideas/ProjectB`.
 
 Обновить движок: `git pull upstream main`.
@@ -36,7 +40,7 @@ scripts/new-idea.sh                        # очистить пример и н
 CLAUDE.md               правила оркестратора (что читать, чего не читать)
 .claude/agents/         определения агентов (движок)
 schemas/                форматы source / finding / summary / decision / request
-scripts/                stale.sh, new-idea.sh, validate.sh, compare.sh
+scripts/                stale.sh, new-idea.sh, validate.sh, compare.sh, calc.py
 project/                данные идеи
   idea.md
   triage.md             быстрая предоценка и решение автора

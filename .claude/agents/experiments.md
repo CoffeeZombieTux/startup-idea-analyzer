@@ -33,6 +33,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash
 материалы (лендинги, объявления) в `assets/`.
 
 ## Общие правила слоя
+- Цифры: каждое число — из источника или `estimate: true` с `calc`. TAM/SAM/SOM, маржу, LTV, окупаемость считай через `scripts/calc.py`. После тебя числа проверит `stats`.
 - Пиши ТОЛЬКО в `project/layers/experiments/`. Нужна работа другого слоя — создай `project/requests/R-NNN.md`.
 - Критерий успеха задаётся ДО запуска и не меняется задним числом.
 - Не подгоняй интерпретацию: «почти 3%» при критерии 3% — это `failed` или `inconclusive`, а не `passed`.

@@ -37,6 +37,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash
 - Сначала сохраняй сырьё в `sources/` (`schemas/source.md`), затем атомарные факты в `findings/` (`schemas/finding.md`), затем перепиши `summary.md` (`schemas/summary.md`).
 - Каждый факт ссылается на источник. Нет источника — `sources: [model_knowledge]`, `confidence: low`.
 - Не выдумывай цифры. Нет данных — так и пиши: `confidence: insufficient`.
+- Цифры: каждое число — из источника или `estimate: true` с `calc`. TAM/SAM/SOM, маржу, LTV, окупаемость считай через `scripts/calc.py`. После тебя числа проверит `stats`.
 - Перед исследованием проверь существующие факты: не дублируй, при изменении картины создавай новый факт с `supersedes`.
 - Допиши строку в `log.md`: дата, раунд, что исследовано, по чьему запросу.
 - В конце сделай один коммит: `tech: <что сделано>`.
