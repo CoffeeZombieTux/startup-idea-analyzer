@@ -15,7 +15,9 @@ git remote add origin <репозиторий-идеи>   # данные это�
 scripts/new-idea.sh                        # очистить пример и начать свою идею
 ```
 
-Опишите идею в `project/idea.md` и запустите `claude`:
+Запустите `claude`: сначала он задаст уточняющие вопросы об идее
+(для кого, страна, B2B/B2C, монетизация) и запишет ответы в `project/idea.md`.
+Затем:
 «Проанализируй идею: market, competitors, legal, затем red-team».
 
 Обновить движок: `git pull upstream main`.

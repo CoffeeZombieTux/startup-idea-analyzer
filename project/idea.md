@@ -1,3 +1,14 @@
+---
+intake: complete
+updated_at: 2026-12-09
+type: ecommerce
+model: B2C
+geography: [CZ]
+segment: "Городские жители ЧР 25–45 лет"
+monetization: "Подписка €25–35 в месяц"
+open_questions: ["Откуда первые 100 клиентов"]
+---
+
 # Идея (ПРИМЕР)
 
 > Тестовая идея для демонстрации структуры. Удалите её через `scripts/new-idea.sh`.

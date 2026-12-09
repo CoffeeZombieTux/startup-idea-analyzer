@@ -29,6 +29,11 @@ for f in "$ROOT"/project/decisions/D-*.md; do
   check_required "$f" id title status date because
 done
 
+if [ -f "$ROOT/project/idea.md" ]; then
+  check_required "$ROOT/project/idea.md" intake
+  case "$(field "$ROOT/project/idea.md" intake)" in draft|complete) ;; *) err "project/idea.md: intake должен быть draft или complete";; esac
+fi
+
 # Все упомянутые ID должны существовать
 for ref in $(grep -rhoE '\b[FS]-[A-Z]+-[0-9]{3}\b' "$ROOT/project" | sort -u); do
   ls "$ROOT"/project/layers/*/*/"$ref".md >/dev/null 2>&1 || err "ссылка на несуществующий $ref"
