@@ -28,6 +28,7 @@ PROFILES = CFG["profiles_ktok"]
 NUMERIC_AGENTS = {"market", "finance", "distribution", "competitors", "investor", "graveyard", "customer"}
 
 
+sys.dont_write_bytecode = True  # иначе __pycache__ пачкает движок и блокирует update-engine.sh
 sys.path.insert(0, str(ROOT / "scripts"))
 from models import effective  # noqa: E402
 

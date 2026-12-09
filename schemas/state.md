@@ -5,11 +5,12 @@
 
 ```yaml
 ---
+example: false             # true только у примера в шаблоне: resume.sh скажет начать новую идею
 stage: research            # intake | triage | plan | research | grill | arena | final | verdict | done
 round: 1                   # 1 | 2 | 3 | null
 step: agent                # agent | stats | question | report | grill_topic | arena_turn | idle
 current: market            # агент, тема grill-me или ход арены, который сейчас выполняется
-step_status: running       # running | done | waiting_author
+step_status: running       # running | done | waiting_author | idle (новый проект)
 started_at: 2026-12-09T18:40:00
 checkpoint: a1b2c3d        # коммит, после которого начат текущий шаг
 pending_question: null     # вопрос автору, на который ещё нет ответа (дословно)

@@ -1,4 +1,5 @@
 ---
+example: true
 stage: research
 round: 1
 step: agent
