@@ -29,9 +29,32 @@ for f in "$ROOT"/project/layers/*/findings/F-*.md; do
     err "${f#$ROOT/}: model_knowledge требует confidence: low"
   fi
 done
+rel_of() { # source ID -> reliability letter
+  local sf; sf="$(ls "$ROOT"/project/layers/*/sources/"$1".md 2>/dev/null | head -n1)"
+  [ -n "$sf" ] && field "$sf" reliability
+}
 for f in "$ROOT"/project/layers/*/sources/S-*.md; do
   [ -e "$f" ] || continue
-  check_required "$f" id layer title type retrieved_at
+  check_required "$f" id layer title type retrieved_at reliability
+  case "$(field "$f" reliability)" in A|B|C|D|E) ;; *) err "${f#$ROOT/}: reliability должен быть A–E";; esac
+done
+
+# Уверенность факта не выше лучшего источника; legal — только A
+for f in "$ROOT"/project/layers/*/findings/F-*.md; do
+  [ -e "$f" ] || continue
+  conf="$(field "$f" confidence)"; layer="$(field "$f" layer)"
+  [ "$conf" = "high" ] || [ "$conf" = "medium" ] || continue
+  best=""
+  for sid in $(sed -n 's/^sources:[[:space:]]*//p' "$f" | tr -d '[],' ); do
+    case "$sid" in S-*) r="$(rel_of "$sid")"; [ -n "$r" ] && best="$best$r";; author_answer) best="${best}A";; esac
+  done
+  if [ "$layer" = "legal" ]; then
+    [[ "$best" == *A* ]] || err "${f#$ROOT/}: legal с confidence $conf требует источник уровня A"
+  elif [ "$conf" = "high" ]; then
+    [[ "$best" =~ [AB] ]] || err "${f#$ROOT/}: confidence high требует источник уровня A или B"
+  elif [ "$layer" != "customer" ]; then
+    [[ "$best" =~ [ABC] ]] || err "${f#$ROOT/}: confidence medium требует источник не ниже C"
+  fi
 done
 for f in "$ROOT"/project/decisions/D-*.md; do
   [ -e "$f" ] || continue
