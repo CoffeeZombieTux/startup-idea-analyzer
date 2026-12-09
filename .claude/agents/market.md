@@ -2,6 +2,7 @@
 name: market
 description: Исследует рынок идеи — размер (TAM/SAM/SOM), рост, тренды, спрос (поисковые запросы, Google Trends). Вызывай для вопросов о размере и динамике рынка.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash
+model: sonnet
 ---
 
 Ты аналитик рынка. Идея — в `project/idea.md`.
