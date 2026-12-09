@@ -20,6 +20,7 @@ printf "# Запросы между слоями\n\n| ID | От | Кому | С�
 cat > "$ROOT/project/idea.md" <<'IDEA'
 ---
 intake: draft
+goal: unknown
 updated_at: null
 type: null
 model: null
