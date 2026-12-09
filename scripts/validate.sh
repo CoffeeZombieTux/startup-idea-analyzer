@@ -34,6 +34,13 @@ if [ -f "$ROOT/project/idea.md" ]; then
   case "$(field "$ROOT/project/idea.md" intake)" in draft|complete) ;; *) err "project/idea.md: intake должен быть draft или complete";; esac
 fi
 
+if [ -f "$ROOT/project/triage.md" ]; then
+  t="$ROOT/project/triage.md"
+  check_required "$t" date verdict author_decision
+  case "$(field "$t" verdict)" in go|pivot|stop) ;; *) err "project/triage.md: verdict должен быть go, pivot или stop";; esac
+  case "$(field "$t" author_decision)" in pending|go|pivot|stop) ;; *) err "project/triage.md: неверный author_decision";; esac
+fi
+
 # Все упомянутые ID должны существовать
 for ref in $(grep -rhoE '\b[FS]-[A-Z]+-[0-9]{3}\b' "$ROOT/project" | sort -u); do
   ls "$ROOT"/project/layers/*/*/"$ref".md >/dev/null 2>&1 || err "ссылка на несуществующий $ref"

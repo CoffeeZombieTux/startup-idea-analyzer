@@ -17,7 +17,9 @@ scripts/new-idea.sh                        # очистить пример и н
 
 Запустите `claude`: сначала он задаст уточняющие вопросы об идее
 (для кого, страна, B2B/B2C, монетизация) и запишет ответы в `project/idea.md`.
-Затем:
+Затем агент `triage` даст быструю предоценку: барьеры (лицензии, аккредитации),
+перегретость рынка, варианты смены вектора. Вы решаете: go, pivot или stop.
+После go:
 «Проанализируй идею: market, competitors, legal, затем red-team».
 
 Обновить движок: `git pull upstream main`.
@@ -31,6 +33,7 @@ schemas/                форматы source / finding / summary / decision / r
 scripts/                stale.sh (устаревшие факты), new-idea.sh, validate.sh
 project/                данные идеи
   idea.md
+  triage.md             быстрая предоценка и решение автора
   decisions/            ADR: index.md + D-XXX-*.md
   requests/             межслойные запросы
   layers/<agent>/
