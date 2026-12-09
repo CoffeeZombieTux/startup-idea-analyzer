@@ -15,6 +15,17 @@ done
 printf "# Решения\n\n| ID | Решение | Статус | Дата |\n|---|---|---|---|\n" > "$ROOT/project/decisions/index.md"
 printf "# Запросы между слоями\n\n| ID | От | Кому | Статус | Вопрос |\n|---|---|---|---|---|\n" > "$ROOT/project/requests/index.md"
 cat > "$ROOT/project/idea.md" <<'IDEA'
+---
+intake: draft
+updated_at: null
+type: null
+model: null
+geography: []
+segment: null
+monetization: null
+open_questions: []
+---
+
 # Идея
 
 ## Одной фразой
@@ -31,4 +42,4 @@ cat > "$ROOT/project/idea.md" <<'IDEA'
 
 ## Почему мы (навыки, опыт, доступ)
 IDEA
-echo "Готово. Заполните project/idea.md."
+echo "Готово. Запустите claude: он задаст уточняющие вопросы и заполнит project/idea.md."
