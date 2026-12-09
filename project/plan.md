@@ -2,7 +2,7 @@
 created_at: 2026-12-09
 current_round: 1
 status: running
-order: [legal, competitors, market, finance, red-team]
+order: [legal, competitors, market, finance, founder, red-team]
 ---
 
 > Пример.
@@ -12,6 +12,8 @@ order: [legal, competitors, market, finance, red-team]
 - **competitors** — triage отметил рынок как `crowded`.
 - **market** — проверить готовность платить €25–35 в месяц.
 - **finance** — стартовые вложения небольшие, поэтому не первым.
+- **founder** — проверить, хватит ли своих денег и времени на запуск каталога.
+- **investor** — пропущен в раунде 1: бизнес похож на бутстрап, а не на венчур.
 - **red-team** — последний, атакует собранное.
 
 ## Раунд 1
@@ -22,7 +24,8 @@ order: [legal, competitors, market, finance, red-team]
 | 2 | competitors | pending | | | |
 | 3 | market | pending | | | |
 | 4 | finance | pending | | | |
-| 5 | red-team | pending | | | |
+| 5 | founder | pending | | | |
+| 6 | red-team | pending | | | |
 
 ### Ответы автора
 - 2026-12-09, legal: «Готов ли ты отказаться от уникальных формул в пользу каталога?» — «Да, если персонализация останется в подборе набора.»
