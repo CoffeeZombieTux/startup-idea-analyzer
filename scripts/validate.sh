@@ -53,6 +53,20 @@ for f in "$ROOT"/project/layers/experiments/experiments/E-*.md; do
   case "$(field "$f" status)" in planned|running|passed|failed|inconclusive) ;; *) err "${f#$ROOT/}: неверный status";; esac
 done
 
+if [ -f "$ROOT/project/verdict.md" ]; then
+  v="$ROOT/project/verdict.md"
+  [ "$(field "$v" schema)" = "verdict/v1" ] || err "project/verdict.md: schema должна быть verdict/v1"
+  check_required "$v" idea date rounds_completed verdict conditions dimensions key_numbers decisions top_risks kill_criteria next_experiments arena_result
+  case "$(field "$v" verdict | sed 's/[[:space:]]*#.*//')" in go|go_with_conditions|pivot|stop) ;; *) err "project/verdict.md: неверный verdict";; esac
+  for d in problem market competition distribution monetization founder_fit risks; do
+    grep -qE "^[[:space:]]+$d:[[:space:]]*\{score:" "$v" || err "project/verdict.md: нет измерения $d"
+  done
+  [ "$(grep -cE '^[[:space:]]+- \{risk:' "$v")" -eq 3 ] || err "project/verdict.md: top_risks должно быть ровно 3"
+fi
+if [ -f "$ROOT/project/arena.md" ]; then
+  check_required "$ROOT/project/arena.md" date defenders critics result
+fi
+
 # Все упомянутые ID должны существовать
 for ref in $(grep -rhoE '\b[FS]-[A-Z]+-[0-9]{3}\b' "$ROOT/project" | sort -u); do
   ls "$ROOT"/project/layers/*/*/"$ref".md >/dev/null 2>&1 || err "ссылка на несуществующий $ref"
