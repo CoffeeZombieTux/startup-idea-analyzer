@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Минимальная проверка схем: обязательные поля, ID совпадает с именем файла,
+# все ссылки F-/S- существуют, model_knowledge ⇒ confidence: low.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+errors=0
+err() { echo "ERROR: $*"; errors=$((errors+1)); }
+field() { sed -n "s/^$2:[[:space:]]*//p" "$1" | head -n1 | tr -d '"'; }
+
+check_required() { # file fields...
+  local f="$1"; shift
+  for k in "$@"; do grep -q "^$k:" "$f" || err "${f#$ROOT/}: нет поля $k"; done
+}
+
+for f in "$ROOT"/project/layers/*/findings/F-*.md; do
+  [ -e "$f" ] || continue
+  check_required "$f" id layer claim sources checked_at confidence
+  [ "$(field "$f" id)" = "$(basename "$f" .md)" ] || err "${f#$ROOT/}: id не совпадает с именем файла"
+  if grep -q "^sources:.*model_knowledge" "$f" && [ "$(field "$f" confidence)" != "low" ]; then
+    err "${f#$ROOT/}: model_knowledge требует confidence: low"
+  fi
+done
+for f in "$ROOT"/project/layers/*/sources/S-*.md; do
+  [ -e "$f" ] || continue
+  check_required "$f" id layer title type retrieved_at
+done
+for f in "$ROOT"/project/decisions/D-*.md; do
+  [ -e "$f" ] || continue
+  check_required "$f" id title status date because
+done
+
+# Все упомянутые ID должны существовать
+for ref in $(grep -rhoE '\b[FS]-[A-Z]+-[0-9]{3}\b' "$ROOT/project" | sort -u); do
+  ls "$ROOT"/project/layers/*/*/"$ref".md >/dev/null 2>&1 || err "ссылка на несуществующий $ref"
+done
+
+[ $errors -eq 0 ] && echo "OK" || { echo "$errors ошибок"; exit 1; }
