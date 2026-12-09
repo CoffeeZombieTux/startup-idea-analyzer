@@ -27,6 +27,7 @@ key_numbers:
   break_even_months: null
   cac_eur: null
   price_eur: 29
+numbers_basis: [F-STATS-001]     # ID verified-проверок stats для каждого числа в key_numbers
 decisions:
   legal_form: s.r.o.
   funding: own_funds
@@ -43,6 +44,8 @@ next_experiments: [E-001]
 arena_result: idea_holds_with_conditions
 ---
 ```
+
+В `key_numbers` попадают только числа со `stats_status: verified`; непроверенное — `null`.
 
 ## Шкала score
 1 — убивает идею · 2 — серьёзная проблема · 3 — нейтрально / непонятно · 4 — сильная сторона · 5 — явное преимущество.

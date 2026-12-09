@@ -14,10 +14,23 @@ confidence: high           # обязательно; high | medium | low
 jurisdiction: CZ           # опционально; ISO-код страны, EU, global
 tags: [regulation]         # опционально
 supersedes: null           # опционально; ID факта, который этот заменяет
+estimate: false            # опционально; true, если число — оценка, а не цифра из источника
+calc: null                 # обязательно при estimate: true — как посчитано (лучше команда scripts/calc.py)
+# только для слоя stats:
+verifies: null             # ID проверенного факта
+stats_status: null         # verified | disputed | unsupported
+corrected_value: null
 ---
 ```
 
 Тело (необязательно): короткое пояснение, оговорки, противоречия.
+
+## Правила для чисел
+- Любое число в `claim` — либо из источника в `sources`, либо `estimate: true` с `calc`.
+  Число «из головы» без расчёта запрещено.
+- Производные показатели (TAM/SAM/SOM, маржа, LTV, окупаемость, безубыточность) считаются
+  через `scripts/calc.py`, а не в уме.
+- Статус проверки ставит только агент `stats` (в своём слое, `project/layers/stats/registry.md`).
 
 ## Правила
 - `sources: [model_knowledge]` ⇒ `confidence: low`. Без исключений.

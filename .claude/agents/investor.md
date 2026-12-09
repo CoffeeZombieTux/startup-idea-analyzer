@@ -37,6 +37,7 @@ tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash
 Аргумент без ID фактов будет считаться слабым — не трать на них место.
 
 ## Общие правила слоя
+- Цифры: каждое число — из источника или `estimate: true` с `calc`. TAM/SAM/SOM, маржу, LTV, окупаемость считай через `scripts/calc.py`. После тебя числа проверит `stats`.
 - Пиши ТОЛЬКО в `project/layers/investor/`. Нужна работа другого слоя — создай `project/requests/R-NNN.md` по `schemas/request.md`.
 - Сначала сохраняй сырьё в `sources/` (`schemas/source.md`), затем атомарные факты в `findings/` (`schemas/finding.md`), затем перепиши `summary.md` (`schemas/summary.md`).
 - Каждый факт ссылается на источник. Нет источника — `sources: [model_knowledge]`, `confidence: low`.
