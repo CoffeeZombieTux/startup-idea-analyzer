@@ -47,6 +47,12 @@ if [ -f "$ROOT/project/plan.md" ]; then
   case "$(field "$p" status)" in running|waiting_author|stopped|done) ;; *) err "project/plan.md: неверный status";; esac
 fi
 
+for f in "$ROOT"/project/layers/experiments/experiments/E-*.md; do
+  [ -e "$f" ] || continue
+  check_required "$f" id assumption method metric success_criterion status
+  case "$(field "$f" status)" in planned|running|passed|failed|inconclusive) ;; *) err "${f#$ROOT/}: неверный status";; esac
+done
+
 # Все упомянутые ID должны существовать
 for ref in $(grep -rhoE '\b[FS]-[A-Z]+-[0-9]{3}\b' "$ROOT/project" | sort -u); do
   ls "$ROOT"/project/layers/*/*/"$ref".md >/dev/null 2>&1 || err "ссылка на несуществующий $ref"
