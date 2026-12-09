@@ -14,7 +14,7 @@ BRANCH="${2:-main}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-ENGINE=(CLAUDE.md README.md .claude schemas scripts config)
+ENGINE=(CLAUDE.md README.md .gitignore .claude schemas scripts config)
 STAMP=".engine-version"
 
 git remote get-url "$REMOTE" >/dev/null 2>&1 || {
@@ -42,14 +42,18 @@ else
 fi
 echo; echo "Файлы, которые изменятся у вас:"
 git diff --stat HEAD "$NEW" -- "${ENGINE[@]}" | sed 's/^/  /'
-[ -n "$DELETED" ] && { echo "Будут удалены (удалены в upstream):"; echo "$DELETED" | sed 's/^/  /'; }
+if [ -n "$DELETED" ]; then echo "Будут удалены (удалены в upstream):"; echo "$DELETED" | sed 's/^/  /'; fi
 
-[ $DRY -eq 1 ] && { echo; echo "--dry-run: ничего не изменено."; exit 0; }
+if [ $DRY -eq 1 ]; then echo; echo "--dry-run: ничего не изменено."; exit 0; fi
 
 for p in "${ENGINE[@]}"; do
-  git cat-file -e "$NEW:$p" 2>/dev/null && git checkout "$NEW" -- "$p"
+  if git cat-file -e "$NEW:$p" 2>/dev/null; then git checkout "$NEW" -- "$p"; fi
 done
-[ -n "$DELETED" ] && echo "$DELETED" | while read -r f; do [ -e "$f" ] && git rm -q -- "$f"; done
+if [ -n "$DELETED" ]; then
+  while read -r f; do
+    if [ -e "$f" ]; then git rm -q -- "$f"; fi
+  done <<< "$DELETED"
+fi
 echo "$NEW" > "$STAMP"
 git add -- "${ENGINE[@]}" "$STAMP" 2>/dev/null || git add -- "$STAMP"
 # Новые файлы агентов приходят с моделями движка — возвращаем ваши из models.local.json

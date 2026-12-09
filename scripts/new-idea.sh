@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
 # Очищает пример и создаёт пустую структуру project/ для новой идеи.
+# Использование:  scripts/new-idea.sh          спросит подтверждение
+#                 scripts/new-idea.sh --yes    без вопроса (так запускает Claude)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-read -r -p "Удалить пример в project/ и начать новую идею? [y/N] " ok
-[ "$ok" = "y" ] || exit 0
+if [ "${1:-}" != "--yes" ]; then
+  if [ ! -t 0 ]; then
+    echo "Нет терминала для подтверждения. Запустите scripts/new-idea.sh --yes, чтобы удалить project/ и начать новую идею." >&2
+    exit 1
+  fi
+  read -r -p "Удалить всё в project/ и начать новую идею? [y/N] " ok
+  case "$ok" in y|Y|yes|д|Д|да) ;; *) echo "Отменено, project/ не тронут."; exit 0;; esac
+fi
 rm -rf "$ROOT/project"
 mkdir -p "$ROOT"/project/{decisions,requests}
 for l in customer market competitors graveyard distribution tech legal finance founder investor stats red-team experiments; do
@@ -61,5 +69,12 @@ next_action: "Шаг 0: интервью об идее"
 
 ## Журнал
 STATE
-git -C "$ROOT" rev-parse HEAD > "$ROOT/.engine-version" 2>/dev/null || true
+# Версия движка — последний общий коммит с upstream (или origin), а не ваш HEAD:
+# иначе update-engine.sh примет ваши правки движка за удалённые в upstream файлы.
+stamp=""
+for r in upstream/main origin/main; do
+  stamp="$(git -C "$ROOT" merge-base HEAD "$r" 2>/dev/null)" && [ -n "$stamp" ] && break
+done
+[ -n "$stamp" ] || stamp="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)"
+[ -n "$stamp" ] && echo "$stamp" > "$ROOT/.engine-version"
 echo "Готово. Запустите claude: он задаст уточняющие вопросы и заполнит project/idea.md."

@@ -33,7 +33,7 @@ for dir in "$@"; do
   cap="$(sed -n 's/^[[:space:]]*startup_capital_eur:[[:space:]]*//p' "$f" | head -n1 | sed 's/[[:space:]]*#.*$//')"
   lf="$(sed -n 's/^[[:space:]]*legal_form:[[:space:]]*//p' "$f" | head -n1)"
   fu="$(sed -n 's/^[[:space:]]*funding:[[:space:]]*//p' "$f" | head -n1)"
-  printf "| %s | %s | %s |" "$(get "$f" idea)" "$(get "$f" verdict)" "$(get "$f" date)"
+  printf "| %s | %s | %s |" "$(get "$f" idea | sed 's/|/\\|/g')" "$(get "$f" verdict)" "$(get "$f" date)"
   for d in "${dims[@]}"; do printf " %s |" "$(dim "$f" "$d")"; done
   printf " %s | %s | %s |\n" "$cap" "$lf" "$fu"
 done

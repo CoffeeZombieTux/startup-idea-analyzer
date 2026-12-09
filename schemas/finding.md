@@ -10,7 +10,7 @@ layer: legal               # обязательно; совпадает с па�
 claim: "..."               # обязательно; одно проверяемое утверждение
 sources: [S-LEGAL-001]     # обязательно; ID из sources/, [model_knowledge] или [author_answer]
 checked_at: 2026-12-09     # обязательно; дата последней проверки (YYYY-MM-DD)
-confidence: high           # обязательно; high | medium | low
+confidence: high           # обязательно; high | medium | low (нет данных — факт не создаём, см. ниже)
 jurisdiction: CZ           # опционально; ISO-код страны, EU, global
 tags: [regulation]         # опционально
 supersedes: null           # опционально; ID факта, который этот заменяет
@@ -32,7 +32,23 @@ corrected_value: null
   через `scripts/calc.py`, а не в уме.
 - Статус проверки ставит только агент `stats` (в своём слое, `project/layers/stats/registry.md`).
 
+## Префиксы ID по слоям
+Факт `F-<PREFIX>-NNN`, источник `S-<PREFIX>-NNN`. Другие префиксы — ошибка `validate.sh`.
+
+| Слой | Префикс | Слой | Префикс |
+|---|---|---|---|
+| customer | CUST | finance | FIN |
+| market | MARKET | founder | FOUNDER |
+| competitors | COMP | investor | INV |
+| graveyard | GRAVE | stats | STATS |
+| distribution | DIST | red-team | REDTEAM |
+| tech | TECH | experiments | EXP |
+| legal | LEGAL | | |
+
 ## Правила
+- Списки (`sources`, `tags`) пишутся в одну строку: `[S-LEGAL-001, S-LEGAL-002]`.
+- Нет данных — факт не создаётся: вопрос идёт в «Открытые вопросы» `summary.md`,
+  а `confidence: insufficient` ставится у summary, не у факта.
 - `sources: [model_knowledge]` ⇒ `confidence: low`. Без исключений.
 - `sources: [author_answer]` — факт об авторе со слов автора (слой founder); дата ответа в теле.
 - Факт не редактируют по смыслу: если картина изменилась, создают новый с `supersedes`.

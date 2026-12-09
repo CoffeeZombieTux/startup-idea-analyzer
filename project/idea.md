@@ -1,5 +1,6 @@
 ---
 intake: complete
+goal: product
 updated_at: 2026-12-09
 type: ecommerce
 model: B2C
