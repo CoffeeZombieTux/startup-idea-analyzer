@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Оценка стоимости этапа исследования до его запуска.
 
-Модель каждого агента берётся из `model:` в .claude/agents/<agent>.md,
+Модель каждого агента — из config/models.json + models.local.json (scripts/models.py),
 цены и профили токенов — из config/costs.json. Это грубая вилка, а не счёт:
 калибруйте профили по факту (/cost в Claude Code).
 
@@ -28,13 +28,19 @@ PROFILES = CFG["profiles_ktok"]
 NUMERIC_AGENTS = {"market", "finance", "distribution", "competitors", "investor", "graveyard", "customer"}
 
 
+sys.path.insert(0, str(ROOT / "scripts"))
+from models import effective  # noqa: E402
+
+_, MODELS = effective()
+
+
 def agent_model(name):
-    p = ROOT / ".claude" / "agents" / f"{name}.md"
-    if not p.exists():
-        sys.exit(f"нет агента {name}: {p}")
-    m = re.search(r"^model:\s*(\S+)", p.read_text(encoding="utf-8"), re.M)
-    model = m.group(1) if m else "sonnet"
-    return model if model in PRICES else "sonnet"
+    if name not in MODELS:
+        sys.exit(f"нет агента {name}: .claude/agents/{name}.md")
+    model = MODELS[name]
+    if model == "inherit":  # модель сессии — считаем как оркестратор
+        model = CFG["orchestrator"]["model"]
+    return model if model in PRICES else "opus"
 
 
 def cost(model, prof):

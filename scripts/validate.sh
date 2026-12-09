@@ -99,6 +99,20 @@ if [ -f "$ROOT/project/arena.md" ]; then
   check_required "$ROOT/project/arena.md" date defenders critics result
 fi
 
+if [ -f "$ROOT/project/state.md" ]; then
+  st="$ROOT/project/state.md"
+  check_required "$st" stage step step_status next_action
+  case "$(field "$st" step_status | sed 's/[[:space:]]*#.*//')" in running|done|waiting_author|idle) ;; *) err "project/state.md: неверный step_status";; esac
+  if [ "$(field "$st" step_status | sed 's/[[:space:]]*#.*//')" = "waiting_author" ] && [ "$(field "$st" pending_question)" = "null" ]; then
+    err "project/state.md: waiting_author без pending_question"
+  fi
+fi
+
+# Модели агентов совпадают с настройкой (config/models.json + models.local.json)
+if command -v python3 >/dev/null && ! out="$(python3 "$ROOT/scripts/models.py" check 2>&1)"; then
+  err "модели агентов расходятся с настройкой — выполните scripts/models.py apply: $(echo "$out" | tr '\n' ';')"
+fi
+
 # Все упомянутые ID должны существовать
 for ref in $(grep -rhoE '\b[FS]-[A-Z]+-[0-9]{3}\b' "$ROOT/project" | sort -u); do
   ls "$ROOT"/project/layers/*/*/"$ref".md >/dev/null 2>&1 || err "ссылка на несуществующий $ref"

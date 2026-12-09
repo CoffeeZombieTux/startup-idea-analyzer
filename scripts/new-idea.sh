@@ -46,5 +46,20 @@ open_questions: []
 
 ## Почему мы (навыки, опыт, доступ)
 IDEA
+cat > "$ROOT/project/state.md" <<'STATE'
+---
+stage: intake
+round: null
+step: idle
+current: null
+step_status: idle
+started_at: null
+checkpoint: null
+pending_question: null
+next_action: "Шаг 0: интервью об идее"
+---
+
+## Журнал
+STATE
 git -C "$ROOT" rev-parse HEAD > "$ROOT/.engine-version" 2>/dev/null || true
 echo "Готово. Запустите claude: он задаст уточняющие вопросы и заполнит project/idea.md."

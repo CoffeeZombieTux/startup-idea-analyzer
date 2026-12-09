@@ -1,0 +1,5 @@
+{
+  "_comment": "Модели агентов по умолчанию (движок). Свои настройки кладите в models.local.json в корне репозитория — его не трогает scripts/update-engine.sh. Значения: opus | sonnet | haiku | inherit (модель вашей сессии). Применить: scripts/models.py apply",
+  "default": "opus",
+  "agents": {}
+}

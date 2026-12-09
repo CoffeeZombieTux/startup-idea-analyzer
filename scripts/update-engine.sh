@@ -52,6 +52,8 @@ done
 [ -n "$DELETED" ] && echo "$DELETED" | while read -r f; do [ -e "$f" ] && git rm -q -- "$f"; done
 echo "$NEW" > "$STAMP"
 git add -- "${ENGINE[@]}" "$STAMP" 2>/dev/null || git add -- "$STAMP"
+# Новые файлы агентов приходят с моделями движка — возвращаем ваши из models.local.json
+python3 scripts/models.py apply >/dev/null && git add .claude/agents
 git commit -q -m "engine: update from $REMOTE/$BRANCH ${NEW:0:7}"
 echo; echo "Готово: коммит $(git rev-parse --short HEAD). project/ не тронут."
 
